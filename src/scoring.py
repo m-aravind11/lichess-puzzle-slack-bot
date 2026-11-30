@@ -29,7 +29,7 @@ SCORE_THRESHOLDS = [
 PODIUM_BONUS = (5, 3, 2, 1, 1)
 
 MAX_ATTEMPTS = 2
-# Share of the time score a correct later attempt earns; it never gets a podium bonus.
+# Share of the time score a correct later attempt earns; any podium bonus is added in full.
 RETRY_SCORE_FACTOR = 0.5
 
 # Cumulative total a run is worth once it reaches each length, not a per-crossing increment.

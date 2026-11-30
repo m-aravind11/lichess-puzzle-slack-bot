@@ -33,7 +33,7 @@ def _submit(user_id, correct=True, score=10, puzzle_id="p1"):
 
 def _stored(conn, user_id):
     return conn.execute(
-        "SELECT score, podium_rank FROM submissions WHERE user_id = ?", (user_id,)
+        "SELECT score, podium_rank FROM submissions WHERE user_id = ? ORDER BY attempt DESC", (user_id,)
     ).fetchone()
 
 
@@ -62,22 +62,43 @@ def test_wrong_answers_do_not_take_a_podium_spot(conn):
     assert (first.score, first.podium_rank) == (15, 1)
 
 
-def test_correct_second_attempt_earns_half_and_no_podium(conn):
+def test_correct_second_attempt_earns_half_plus_full_podium_bonus(conn):
     db.save_puzzle("p1", "fen", ["e4"])
     _submit("U1", correct=False, score=0)
 
     second = _submit("U1", score=9)
 
-    assert (second.score, second.podium_rank) == (4.5, None)
-    assert _submit("U2").podium_rank == 1
+    assert (second.score, second.podium_rank) == (9.5, 1)
+    assert _stored(conn, "U1") == (9.5, 1)
 
 
-def test_correct_second_attempt_does_not_take_a_podium_spot(conn):
+def test_correct_second_attempt_takes_a_podium_spot(conn):
     db.save_puzzle("p1", "fen", ["e4"])
     _submit("U1", correct=False, score=0)
     _submit("U1")
 
+    assert _submit("U2").podium_rank == 2
+
+
+def test_wrong_second_attempt_gets_no_podium_spot(conn):
+    db.save_puzzle("p1", "fen", ["e4"])
+    _submit("U1", correct=False, score=0)
+
+    second = _submit("U1", correct=False, score=0)
+
+    assert (second.score, second.podium_rank) == (0, None)
     assert _submit("U2").podium_rank == 1
+
+
+def test_correct_second_attempt_after_podium_fills_gets_no_bonus(conn):
+    db.save_puzzle("p1", "fen", ["e4"])
+    _submit("U0", correct=False, score=0)
+    for user in ("U1", "U2", "U3", "U4", "U5"):
+        _submit(user)
+
+    second = _submit("U0", score=9)
+
+    assert (second.score, second.podium_rank) == (4.5, None)
 
 
 def test_deactivated_podium_submission_frees_its_spot(conn):
