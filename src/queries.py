@@ -91,10 +91,10 @@ class SubmissionQueries:
             WHERE puzzle_id = :puzzle_id AND user_id = :user_id AND active = 1
         ),
         podium AS (
-            SELECT CASE WHEN :correct = 1 AND (SELECT attempts FROM prior) = 0 AND COUNT(*) < {len(PODIUM_BONUS)}
+            SELECT CASE WHEN :correct = 1 AND COUNT(*) < {len(PODIUM_BONUS)}
                         THEN COUNT(*) + 1 END AS podium_rank
             FROM submissions
-            WHERE puzzle_id = :puzzle_id AND correct = 1 AND attempt = 1 AND active = 1
+            WHERE puzzle_id = :puzzle_id AND correct = 1 AND active = 1
         )
         INSERT INTO submissions (puzzle_id, user_id, user_name, moves, correct, score, podium_rank, attempt, submitted_at, active)
         SELECT :puzzle_id, :user_id, :user_name, :moves, :correct,

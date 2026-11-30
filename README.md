@@ -63,7 +63,8 @@ time.
 - A wrong first attempt is DMed as wrong, without the solution or a link to
   the puzzle on Lichess.
 - The solution is DMed after a correct answer or a second wrong one.
-- A correct second attempt earns half the solve points and no podium bonus.
+- A correct second attempt earns half the solve points, plus the full podium
+  bonus if it's among the first five correct answers.
 
 ### Alternative mates
 
@@ -103,7 +104,7 @@ Counted from when the puzzle is posted. A wrong answer scores 0.
 
 ### Podium bonus
 
-The first five correct first-attempt answers get a bonus, so a puzzle is
+The first five correct answers, on either attempt, get a bonus, so a puzzle is
 worth at most 15.
 
 | Correct answer | Bonus |
