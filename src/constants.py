@@ -24,6 +24,8 @@ class SlackActions:
     ANSWER_MODAL_CALLBACK_ID = "answer_modal"
     MOVES_BLOCK_ID = "moves_block"
     MOVES_ACTION_ID = "moves_input"
+    JOIN_STORM = "join_storm"
+    OPEN_STORM = "open_storm"
 
 
 class Streaks:

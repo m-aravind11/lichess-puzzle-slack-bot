@@ -23,6 +23,7 @@ from slack_helpers import (
 )
 from standings import build_all_time_standings, build_standings, compute_streak_bonus_candidates
 from slack_verify import verify_slack_request
+from storm_invites import send_invite
 
 request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
 
@@ -179,6 +180,8 @@ async def slack_interactions(request: Request):
         action = payload['actions'][0]
         if action.get('action_id') == SlackActions.OPEN_ANSWER_MODAL:
             open_answer_modal(slack_client, payload['trigger_id'], action['value'])
+        elif action.get('action_id') == SlackActions.JOIN_STORM:
+            send_invite(payload)
         return Response(status_code=200)
 
     if payload.get('type') == 'view_submission' and payload['view'].get('callback_id') == SlackActions.ANSWER_MODAL_CALLBACK_ID:
