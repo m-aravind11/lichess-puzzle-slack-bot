@@ -164,6 +164,8 @@ Built with Python (FastAPI) and deployed on Vercel. Data is stored in
 | `TURSO_AUTH_TOKEN` | Database token |
 | `ADMIN_SECRET` | Password for the admin pages and API |
 | `CRON_SECRET` | Used only by the Cloudflare cron |
+| `STORM_INVITE_SECRET` | Signs Puzzle Storm join links; must match the storm app's value |
+| `STORM_BASE_URL` | Puzzle Storm site, e.g. `https://storm.example.com` |
 
 ### Locally
 

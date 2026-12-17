@@ -501,11 +501,21 @@ curl -X PUT "https://.../admin/difficultyWeights" \
 
 ## `POST /webhooks/slack`
 
-Slack's interactivity endpoint. Receives both the "Submit Answer" button
-click (`block_actions`) and the answer modal submission (`view_submission`).
+Slack's interactivity endpoint. Receives the "Submit Answer" and Puzzle Storm
+"Join" button clicks (`block_actions`) and the answer modal submission
+(`view_submission`).
+
 Body is `application/x-www-form-urlencoded` with a `payload` field containing
 JSON, per Slack's interactivity payload format. Requests are authenticated by
 Slack's request signature, not a bearer token.
+
+The Puzzle Storm app posts the "Join" message itself; its button value is the
+storm code. A click gets a reply only the clicker sees, with a link to
+`$STORM_BASE_URL/s/<code>?invite=<token>` that expires after an hour. The
+token is `base64url(claims) + "." + base64url(HMAC-SHA256(STORM_INVITE_SECRET, base64url(claims)))`,
+unpadded, where claims is `{"s": code, "u": slackUserId, "n": slackUsername, "exp": unixSeconds}`.
+With `STORM_INVITE_SECRET` or `STORM_BASE_URL` unset, the reply is an error
+instead of a link.
 
 **Responses**
 
@@ -514,3 +524,4 @@ Slack's request signature, not a bearer token.
   with `response_action: "errors"` if the submitted moves were invalid,
   unparseable, for a stale puzzle, or a duplicate submission.
 - `401`: missing/stale/invalid Slack signature
+
